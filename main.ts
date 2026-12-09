@@ -24,12 +24,16 @@ const ENTRY =
 
 // The gate is the brief itself: 1 to 120 characters, a single line, no
 // line breaks, no links, nothing that needs unpacking on a phone screen.
+// It must also arrive exactly as written — no stray leading or trailing
+// space — and land as one finished thought, ending in a full stop.
 // Fail loudly here instead of shipping a bad entry.txt.
 if (
   !ENTRY ||
   [...ENTRY].length < 1 ||
   [...ENTRY].length > 120 ||
   ENTRY.includes('\n') ||
+  ENTRY !== ENTRY.trim() ||
+  !ENTRY.endsWith('.') ||
   /https?:\/\//.test(ENTRY)
 ) {
   throw new Error(`entry line violates the brief (${[...ENTRY].length} chars)`);
